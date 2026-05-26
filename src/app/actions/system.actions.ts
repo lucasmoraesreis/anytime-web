@@ -885,6 +885,7 @@ export async function getOrdensExcluidas() {
 export async function restoreOrdemServico(osId: number) {
   try {
     await ensureAdmin();
+    const session = await getSession();
     if (!session?.userParams?.id) throw new Error("Sessão inválida.");
 
     await prisma.$transaction([

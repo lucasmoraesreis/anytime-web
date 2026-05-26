@@ -38,6 +38,7 @@ export async function changePassword(formData: FormData) {
   try {
     const user = await prisma.tb_usuario.findUnique({
       where: { co_seq_usuario: userId },
+      include: { pessoa: true },
     });
 
     if (!user) return { success: false, error: 'Usuário não encontrado.' };
@@ -54,12 +55,12 @@ export async function changePassword(formData: FormData) {
     });
 
     // Notify user via email (non-blocking)
-    if (user.ds_email) {
+    if (user.pessoa?.ds_email) {
       const { subject, html, text } = renderPasswordChangedEmail({
         userName: user.ds_login,
         changedAt: new Date(),
       });
-      sendEmail({ to: user.ds_email, subject, html, text }).catch(console.error);
+      sendEmail({ to: user.pessoa.ds_email, subject, html, text }).catch(console.error);
     }
 
     return serializePrisma({ success: true });
@@ -76,10 +77,11 @@ export async function requestPasswordReset(login: string) {
   try {
     const user = await prisma.tb_usuario.findUnique({
       where: { ds_login: login.trim() },
+      include: { pessoa: true },
     });
 
     // Always return success to prevent user enumeration
-    if (!user || !user.ds_email || user.st_ativo !== 'S') {
+    if (!user || !user.pessoa?.ds_email || user.st_ativo !== 'S') {
       return { success: true };
     }
 
@@ -100,7 +102,7 @@ export async function requestPasswordReset(login: string) {
       expiresInMinutes: RESET_EXPIRY_MINUTES,
     });
 
-    await sendEmail({ to: user.ds_email, subject, html, text });
+    await sendEmail({ to: user.pessoa.ds_email, subject, html, text });
 
     return { success: true };
   } catch (e: any) {

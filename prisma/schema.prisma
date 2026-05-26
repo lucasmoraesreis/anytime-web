@@ -50,7 +50,9 @@ model tb_usuario {
   st_ativo       String  @default("S")
   ds_tema        String? @default("dark")
   ds_cor         String? @default("indigo")
-
+  ds_reset_code   String?
+  dt_reset_expiry DateTime?
+  
   pessoa        tb_pessoa                    @relation(fields: [co_pessoa], references: [co_seq_pessoa])
   empresas      rl_usuario_pessoa_juridica[]
   ia_interacoes tb_ia_interacao[]
