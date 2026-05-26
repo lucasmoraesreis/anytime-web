@@ -1,0 +1,426 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model tb_pessoa {
+  co_seq_pessoa Int      @id @default(autoincrement())
+  no_pessoa     String
+  nu_cpf        String?  @unique
+  ds_email      String?
+  dt_cadastro   DateTime @default(now())
+
+  funcionarios    tb_funcionario[]
+  usuarios        tb_usuario[]
+  telefones       tb_telefone[]
+  tbOrdemServicos tb_ordem_servico[]
+}
+
+model tb_pessoa_juridica {
+  co_seq_pessoa_juridica Int     @id @default(autoincrement())
+  no_razao_social        String
+  no_fantasia            String?
+  nu_cnpj                String  @unique
+  ds_endereco            String?
+  ds_bairro              String?
+  ds_cidade              String?
+  ds_uf                  String?
+  nu_cep                 String?
+  st_fornecedor          String  @default("N")
+
+  ordens_servico tb_ordem_servico[]
+  usuarios       rl_usuario_pessoa_juridica[]
+  telefones      tb_telefone[]
+  rotas          tb_rota[]
+  maquinas_bancada tb_maquina_bancada[]
+  senhas         tb_cliente_senha[]
+  documentos     tb_cliente_documento[]
+  propostas      tb_proposta_rapida[]
+}
+
+model tb_usuario {
+  co_seq_usuario Int     @id @default(autoincrement())
+  co_pessoa      Int
+  ds_login       String  @unique
+  ds_senha       String
+  st_ativo       String  @default("S")
+  ds_tema        String? @default("dark")
+  ds_cor         String? @default("indigo")
+
+  pessoa        tb_pessoa                    @relation(fields: [co_pessoa], references: [co_seq_pessoa])
+  empresas      rl_usuario_pessoa_juridica[]
+  ia_interacoes tb_ia_interacao[]
+  ia_perfil     tb_ia_perfil_usuario?
+}
+
+model rl_usuario_pessoa_juridica {
+  co_seq_rl          Int @id @default(autoincrement())
+  co_usuario         Int
+  co_pessoa_juridica Int
+
+  usuario         tb_usuario         @relation(fields: [co_usuario], references: [co_seq_usuario])
+  pessoa_juridica tb_pessoa_juridica @relation(fields: [co_pessoa_juridica], references: [co_seq_pessoa_juridica])
+
+  @@unique([co_usuario, co_pessoa_juridica])
+}
+
+model tb_funcionario {
+  co_seq_funcionario         Int      @id @default(autoincrement())
+  co_pessoa                  Int      @unique
+  co_tipo_funcionario        Int?
+  tp_funcionario             String   @default("F")
+  nu_salario_base            Decimal?
+  st_ativo                   String   @default("S")
+  st_veiculo_proprio         String   @default("N")
+  ds_modelo_veiculo_proprio  String?
+  nu_consumo_veiculo_proprio Decimal?
+
+  tipo   tb_tipo_funcionario? @relation(fields: [co_tipo_funcionario], references: [co_seq_tipo_funcionario])
+  pessoa tb_pessoa            @relation(fields: [co_pessoa], references: [co_seq_pessoa])
+
+  ordens_servico          tb_ordem_servico[]
+  intervencoes            tb_intervencao[]
+  agendas                 tb_agenda[]
+  contatos                tb_contato_funcionario[]
+  rotas                   tb_rota[]
+  exclusoes_os            tb_os_exclusao[]
+  ordens_servico_adicional rl_ordem_tecnico[]
+  maquinas_bancada        tb_maquina_bancada[]
+}
+
+model tb_tipo_funcionario {
+  co_seq_tipo_funcionario Int    @id @default(autoincrement())
+  ds_tipo_funcionario     String
+
+  funcionarios tb_funcionario[]
+  permissoes   tb_tipo_funcionario_permissao[]
+}
+
+model tb_contato_funcionario {
+  co_seq_contato_funcionario Int    @id @default(autoincrement())
+  co_funcionario             Int
+  ds_contato                 String
+
+  funcionario tb_funcionario @relation(fields: [co_funcionario], references: [co_seq_funcionario])
+}
+
+model tb_tipo_funcionario_permissao {
+  co_seq_permissao    Int    @id @default(autoincrement())
+  co_tipo_funcionario Int
+  ds_modulo           String
+  st_acesso           String @default("S") // 'S' ou 'N'
+
+  tipo tb_tipo_funcionario @relation(fields: [co_tipo_funcionario], references: [co_seq_tipo_funcionario])
+
+  @@unique([co_tipo_funcionario, ds_modulo])
+}
+
+model tb_tipo_telefone {
+  co_seq_tipo_telefone Int    @id @default(autoincrement())
+  ds_tipo_telefone     String
+
+  telefones tb_telefone[]
+}
+
+model tb_telefone {
+  co_seq_telefone    Int     @id @default(autoincrement())
+  co_tipo_telefone   Int
+  co_pessoa          Int?
+  co_pessoa_juridica Int?
+  nu_ddd             String?
+  nu_telefone        String
+
+  tipo            tb_tipo_telefone    @relation(fields: [co_tipo_telefone], references: [co_seq_tipo_telefone])
+  pessoa          tb_pessoa?          @relation(fields: [co_pessoa], references: [co_seq_pessoa])
+  pessoa_juridica tb_pessoa_juridica? @relation(fields: [co_pessoa_juridica], references: [co_seq_pessoa_juridica])
+}
+
+model tb_tipo_servico {
+  co_seq_tipo_servico Int    @id @default(autoincrement())
+  ds_tipo_servico     String
+
+  ordens_servico tb_ordem_servico[]
+}
+
+model tb_veiculo {
+  co_seq_veiculo Int      @id @default(autoincrement())
+  ds_marca       String?
+  ds_modelo      String
+  nu_consumo     Decimal?
+
+  intervencoes tb_intervencao[]
+  rotas        tb_rota[]
+}
+
+model tb_ordem_servico {
+  co_seq_ordem_servico   Int       @id @default(autoincrement())
+  nu_chamado             String    @unique
+  dt_inicio              DateTime?
+  hr_inicio              String?
+  dt_fechamento          DateTime?
+  hr_fechamento          String?
+  ds_problema            String?
+  ds_sugestao            String?
+  st_resolvido           String    @default("N")
+  tp_ordem               String    @default("ATENDIMENTO") // 'ATENDIMENTO' ou 'TRANSLADO'
+  co_cliente             Int?
+  co_cliente_pf          Int?
+  co_tecnico_responsavel Int?
+  co_tipo_servico        Int?
+  co_categoria_problema  Int?
+  dt_limite_atendimento  DateTime?
+
+  cliente    tb_pessoa_juridica?    @relation(fields: [co_cliente], references: [co_seq_pessoa_juridica])
+  cliente_pf tb_pessoa?             @relation(fields: [co_cliente_pf], references: [co_seq_pessoa])
+  tecnico    tb_funcionario?        @relation(fields: [co_tecnico_responsavel], references: [co_seq_funcionario])
+  tipo       tb_tipo_servico?       @relation(fields: [co_tipo_servico], references: [co_seq_tipo_servico])
+  categoria  tb_categoria_problema? @relation(fields: [co_categoria_problema], references: [co_seq_categoria_problema])
+
+  intervencoes       tb_intervencao[]
+  comentarios        tb_comentario[]
+  tbAgendas          tb_agenda[]
+  exclusao           tb_os_exclusao?
+  tecnicos_adicionais rl_ordem_tecnico[]
+  midias             tb_os_midia[]
+  rotas              tb_rota[]
+}
+
+model tb_intervencao {
+  co_seq_intervencao Int      @id @default(autoincrement())
+  co_ordem_servico   Int
+  co_funcionario     Int
+  co_veiculo         Int?
+  dt_intervencao     DateTime @default(now())
+  hr_inicio          String?
+  hr_fim             String?
+  nu_deslocamento    Int?
+  ds_observacao      String?
+  ds_imagem          String?
+  st_concluido       String   @default("N")
+  st_rota_automatica Boolean  @default(false)
+
+  ordem_servico tb_ordem_servico @relation(fields: [co_ordem_servico], references: [co_seq_ordem_servico])
+  funcionario   tb_funcionario   @relation(fields: [co_funcionario], references: [co_seq_funcionario])
+  veiculo       tb_veiculo?      @relation(fields: [co_veiculo], references: [co_seq_veiculo])
+}
+
+model tb_os_exclusao {
+  co_seq_exclusao  Int      @id @default(autoincrement())
+  co_ordem_servico Int      @unique
+  co_funcionario   Int
+  ds_justificativa String
+  dt_exclusao      DateTime @default(now())
+
+  ordem_servico tb_ordem_servico @relation(fields: [co_ordem_servico], references: [co_seq_ordem_servico])
+  funcionario   tb_funcionario   @relation(fields: [co_funcionario], references: [co_seq_funcionario])
+}
+
+model tb_comentario {
+  co_seq_comentario Int      @id @default(autoincrement())
+  co_ordem_servico  Int
+  ds_comentario     String
+  dt_comentario     DateTime @default(now())
+
+  ordem_servico tb_ordem_servico @relation(fields: [co_ordem_servico], references: [co_seq_ordem_servico])
+}
+
+model tb_agenda {
+  co_seq_agenda    Int      @id @default(autoincrement())
+  co_funcionario   Int
+  co_ordem_servico Int?
+  dt_agendamento   DateTime
+  ds_tarefa        String
+
+  funcionario   tb_funcionario    @relation(fields: [co_funcionario], references: [co_seq_funcionario])
+  ordem_servico tb_ordem_servico? @relation(fields: [co_ordem_servico], references: [co_seq_ordem_servico])
+}
+
+model tb_categoria_problema {
+  co_seq_categoria_problema Int    @id @default(autoincrement())
+  ds_categoria_problema     String
+  co_categoria_problema     Int?
+
+  parent   tb_categoria_problema?  @relation("CategoriaHierarchy", fields: [co_categoria_problema], references: [co_seq_categoria_problema])
+  children tb_categoria_problema[] @relation("CategoriaHierarchy")
+
+  tbOrdemServicos tb_ordem_servico[]
+}
+
+model tb_gasolina {
+  co_seq_gasolina Int       @id @default(autoincrement())
+  dt_gasolina     DateTime?
+  nu_valor        Decimal?
+}
+
+model tb_maquina_bancada {
+  co_seq_maquina Int       @id @default(autoincrement())
+  co_cliente     Int?
+  dt_entrada     DateTime  @default(now())
+  ds_equipamento String
+  ds_problema    String?
+  st_status      String    @default("Aguardando") // Aguardando, Em Análise, Consertado, Entregue
+  co_responsavel Int?
+
+  cliente        tb_pessoa_juridica? @relation(fields: [co_cliente], references: [co_seq_pessoa_juridica])
+  responsavel    tb_funcionario?     @relation(fields: [co_responsavel], references: [co_seq_funcionario])
+}
+
+model tb_cliente_senha {
+  co_seq_senha       Int       @id @default(autoincrement())
+  co_cliente         Int
+  ds_titulo          String
+  ds_url             String?
+  ds_usuario         String?
+  ds_senha           String
+  ds_observacao      String?
+  dt_cadastro        DateTime  @default(now())
+
+  cliente            tb_pessoa_juridica @relation(fields: [co_cliente], references: [co_seq_pessoa_juridica])
+}
+
+model tb_cliente_documento {
+  co_seq_documento   Int       @id @default(autoincrement())
+  co_cliente         Int
+  ds_titulo          String
+  ds_arquivo_url     String
+  dt_upload          DateTime  @default(now())
+
+  cliente            tb_pessoa_juridica @relation(fields: [co_cliente], references: [co_seq_pessoa_juridica])
+}
+
+model tb_proposta_rapida {
+  co_seq_proposta    Int       @id @default(autoincrement())
+  co_cliente         Int?
+  no_cliente_avulso  String?
+  ds_equipamento     String
+  ds_servico         String
+  nu_valor           Decimal
+  dt_validade        DateTime?
+  st_status          String    @default("Pendente") // Pendente, Aprovado, Recusado
+  dt_criacao         DateTime  @default(now())
+
+  cliente            tb_pessoa_juridica? @relation(fields: [co_cliente], references: [co_seq_pessoa_juridica])
+}
+
+model tb_perfil {
+  co_seq_perfil Int    @id @default(autoincrement())
+  ds_perfil     String
+}
+
+model tb_rota {
+  co_seq_rota    Int       @id @default(autoincrement())
+  co_funcionario Int?
+  co_veiculo     Int?
+  co_cliente     Int?
+  co_ordem_servico Int?
+  dt_rota        DateTime?
+  nu_km_inicial  Int?
+  nu_km_final    Int?
+  ds_rota        String?
+  ds_destino     String?
+
+  funcionario   tb_funcionario?     @relation(fields: [co_funcionario], references: [co_seq_funcionario])
+  veiculo       tb_veiculo?         @relation(fields: [co_veiculo], references: [co_seq_veiculo])
+  cliente       tb_pessoa_juridica? @relation(fields: [co_cliente], references: [co_seq_pessoa_juridica])
+  ordem_servico tb_ordem_servico?   @relation(fields: [co_ordem_servico], references: [co_seq_ordem_servico])
+}
+
+model rl_ordem_tecnico {
+  co_seq_rl        Int @id @default(autoincrement())
+  co_ordem_servico Int
+  co_funcionario   Int
+
+  ordem_servico tb_ordem_servico @relation(fields: [co_ordem_servico], references: [co_seq_ordem_servico])
+  funcionario   tb_funcionario   @relation(fields: [co_funcionario], references: [co_seq_funcionario])
+
+  @@unique([co_ordem_servico, co_funcionario])
+}
+
+model tb_os_midia {
+  co_seq_midia       Int       @id @default(autoincrement())
+  co_ordem_servico   Int
+  ds_arquivo_url     String
+  ds_nome_original   String
+  ds_extensao        String
+  dt_upload          DateTime  @default(now())
+
+  ordem_servico      tb_ordem_servico @relation(fields: [co_ordem_servico], references: [co_seq_ordem_servico], onDelete: Cascade)
+}
+
+// =============================================================================
+//  MÓDULO 6 — Memória do Agente de IA
+// =============================================================================
+
+/// Histórico cru de mensagens trocadas entre o técnico e o Agente de IA.
+/// Uma linha = uma mensagem. Usado para (a) reconstruir contexto a cada
+/// nova chamada, (b) auditoria, (c) métricas por provedor.
+model tb_ia_interacao {
+  co_seq_ia_interacao Int      @id @default(autoincrement())
+  co_usuario          Int
+  co_sessao           String   // UUID da sessão de chat (agrupa mensagens de uma mesma conversa)
+  ds_role             String   // 'user' | 'assistant' | 'system' | 'tool'
+  ds_conteudo         String   // texto da mensagem
+  ds_provedor         String?  // 'groq' | 'openai' | 'deepseek' | 'ollama' | 'zai' | 'minimax'
+  ds_modelo           String?  // ex: 'llama-3.3-70b-versatile'
+  nu_tokens_prompt    Int?
+  nu_tokens_resposta  Int?
+  nu_latencia_ms      Int?
+  st_erro             String   @default("N") // 'S' = essa tentativa falhou
+  ds_erro             String?
+  dt_criacao          DateTime @default(now())
+
+  usuario tb_usuario @relation(fields: [co_usuario], references: [co_seq_usuario])
+
+  @@index([co_usuario, dt_criacao])
+  @@index([co_sessao])
+}
+
+/// Perfil de longo prazo que a IA mantém sobre cada técnico.
+/// Um registro por usuário (1:1). Atualizado via tool-call quando a IA
+/// detecta padrões repetidos nas conversas.
+model tb_ia_perfil_usuario {
+  co_seq_ia_perfil Int      @id @default(autoincrement())
+  co_usuario       Int      @unique
+  ds_tom_preferido String?  // ex: "formal", "informal", "direto e curto"
+  ds_idioma        String   @default("pt-BR")
+  ds_notas_perfil  String?  // texto livre com observações que a IA tira do técnico
+  js_preferencias  String?  // gabaritos, abreviações, etc.
+  nu_versao        Int      @default(1) // incrementa toda vez que a IA atualiza o perfil
+  dt_criacao       DateTime @default(now())
+  dt_atualizacao   DateTime @updatedAt
+
+  usuario tb_usuario @relation(fields: [co_usuario], references: [co_seq_usuario])
+}
+
+/// Telemetria por provedor — permite ao Load Balancer saber qual provedor
+/// está saudável agora e priorizar o mais rápido/estável.
+model tb_ia_provedor_status {
+  co_seq_provedor_status Int       @id @default(autoincrement())
+  ds_provedor            String    @unique // 'groq', 'openai', ...
+  st_ativo               String    @default("S") // 'S' | 'N'
+  nu_sucessos            Int       @default(0)
+  nu_falhas              Int       @default(0)
+  nu_rate_limits         Int       @default(0)
+  nu_latencia_media_ms   Int?
+  dt_ultimo_sucesso      DateTime?
+  dt_ultimo_rate_limit   DateTime?
+  dt_atualizacao         DateTime  @updatedAt
+}
+
+model tb_km_matriz {
+  co_seq_km_matriz Int      @id @default(autoincrement())
+  no_ponto1       Int?
+  no_ponto2       Int?
+  nu_deslocamento Int
+  st_confirmacao  Boolean?
+  co_usuario      Int?
+  tipo1           String?
+  tipo2           String?
+  co_pessoa       Int?
+}
+
+

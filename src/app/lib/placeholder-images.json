@@ -1,0 +1,11 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "video-poster",
+      "description": "Capa do vídeo tutorial de treinamento",
+      "imageUrl": "https://picsum.photos/seed/anytime-video/800/450",
+      "imageHint": "office workspace"
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 20% 96%; /* Slate 100 */
+    --foreground: 222 47% 11%; /* Slate 900 */
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 160 84% 25%; /* Deep Emerald for Light Mode */
+    --primary-foreground: 210 20% 98%;
+    --secondary: 210 40% 90%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 90%;
+    --muted-foreground: 215.4 16.3% 33%;
+    --accent: 160 84% 25%;
+    --accent-foreground: 210 20% 98%;
+    --destructive: 0 84.2% 50%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 214.3 31.8% 85%;
+    --input: 214.3 31.8% 85%;
+    --ring: 160 84% 25%;
+    --radius: 24px;
+    
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(0, 0, 0, 0.1);
+    --bg-grad-1: #f1f5f9;
+    --bg-grad-2: #e2e8f0;
+    --bg-grad-accent: #d1fae5;
+  }
+
+  .dark {
+    --background: 222 47% 4%;
+    --foreground: 210 20% 98%;
+    --card: 222 47% 6%;
+    --card-foreground: 210 20% 98%;
+    --popover: 222 47% 5%;
+    --popover-foreground: 210 20% 98%;
+    --primary: 160 100% 50%; /* Neon Green for Dark Mode */
+    --primary-foreground: 222 47% 4%;
+    --secondary: 222 47% 10%;
+    --secondary-foreground: 210 20% 98%;
+    --muted: 222 47% 10%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 160 100% 50%;
+    --accent-foreground: 222 47% 4%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 222 47% 15%;
+    --input: 222 47% 15%;
+    --ring: 160 100% 50%;
+    
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --bg-grad-1: #020617;
+    --bg-grad-2: #020406;
+    --bg-grad-accent: #052e16;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-emerald-500/40;
+    background: radial-gradient(circle at 0% 0%, var(--bg-grad-1) 0%, var(--bg-grad-2) 50%),
+                radial-gradient(circle at 100% 100%, var(--bg-grad-accent) 0%, var(--bg-grad-2) 50%);
+    background-attachment: fixed;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 500;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.5s ease, color 0.3s ease;
+  }
+
+  /* Global contrast boost for both modes */
+  p, span, td, th, li, label, a, div {
+    font-weight: inherit;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 800;
+  }
+}
+
+.text-3d {
+  text-shadow: 1px 1px 0px rgba(0,0,0,0.1);
+  @apply font-bold tracking-tight;
+}
+
+.dark .text-3d {
+  text-shadow: 1px 1px 0px rgba(0,0,0,0.8), 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  @apply shadow-xl rounded-[32px];
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  @apply transition-all duration-300 rounded-3xl hover:border-primary/50;
+}
+
+.glass-modal {
+  @apply bg-background/90 backdrop-blur-[24px] border border-border shadow-2xl rounded-[40px];
+}
+
+.modern-input {
+  @apply bg-foreground/[0.05] border border-border rounded-2xl px-5 h-12 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:bg-foreground/[0.08] transition-all placeholder:text-muted-foreground font-bold;
+}
+
+.modern-btn-primary {
+  @apply bg-primary hover:opacity-90 text-primary-foreground font-black py-3 px-8 rounded-2xl transition-all duration-300 shadow-lg hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2 uppercase tracking-[0.2em] text-[10px];
+}
+
+.modern-btn-outline-red {
+  @apply bg-transparent border-2 border-destructive/50 hover:bg-destructive/10 text-destructive font-black py-3 px-8 rounded-2xl transition-all duration-300 flex items-center justify-center gap-2 uppercase tracking-[0.2em] text-[10px];
+}
+
+.pill-selector {
+  @apply px-4 py-3 rounded-2xl border border-border bg-foreground/[0.03] text-[10px] font-black uppercase tracking-widest text-foreground cursor-pointer transition-all hover:bg-foreground/[0.08] flex items-center justify-between;
+}
+.pill-selector.active {
+  @apply border-primary bg-primary/20 text-primary shadow-sm;
+}
+
+/* Custom Table for Contrast */
+.modern-table {
+  @apply w-full text-left border-collapse;
+}
+.modern-table th {
+  @apply px-8 py-5 text-[10px] font-black text-primary uppercase tracking-widest border-b border-border;
+}
+.modern-table td {
+  @apply px-8 py-5 text-sm font-bold text-foreground border-b border-border/50;
+}
+
+/* =====================================================
+   LIGHT MODE OVERRIDES
+   Remaps legacy hardcoded dark classes for pages not 
+   yet individually refactored.
+   ===================================================== */
+:root:not(.dark) .bg-\[\#09090b\],
+:root:not(.dark) .bg-\[\#0a0a0a\],
+:root:not(.dark) .bg-\[\#121214\] {
+  background-color: hsl(var(--background)) !important;
+}
+
+:root:not(.dark) .bg-neutral-950 {
+  background-color: hsl(210 40% 94%) !important;
+}
+
+:root:not(.dark) .bg-neutral-900,
+:root:not(.dark) .bg-neutral-900\/50,
+:root:not(.dark) .bg-neutral-900\/30 {
+  background-color: hsl(210 40% 97%) !important;
+}
+
+:root:not(.dark) .bg-neutral-800,
+:root:not(.dark) .bg-neutral-800\/50,
+:root:not(.dark) .bg-neutral-800\/40,
+:root:not(.dark) .bg-neutral-800\/30,
+:root:not(.dark) .bg-neutral-800\/60 {
+  background-color: hsl(214 32% 91%) !important;
+}
+
+:root:not(.dark) .border-neutral-900,
+:root:not(.dark) .border-neutral-800,
+:root:not(.dark) .border-neutral-800\/50,
+:root:not(.dark) .border-neutral-800\/80,
+:root:not(.dark) .border-neutral-700,
+:root:not(.dark) .border-neutral-700\/50,
+:root:not(.dark) .border-neutral-700\/60 {
+  border-color: hsl(var(--border)) !important;
+}
+
+:root:not(.dark) .text-neutral-100,
+:root:not(.dark) .text-neutral-200,
+:root:not(.dark) .text-neutral-300 {
+  color: hsl(var(--foreground)) !important;
+}
+
+:root:not(.dark) .text-neutral-400,
+:root:not(.dark) .text-neutral-500,
+:root:not(.dark) .text-neutral-600 {
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+:root:not(.dark) .text-white {
+  color: hsl(var(--foreground)) !important;
+}
+
+/* Inputs dentro de páginas legacy */
+:root:not(.dark) input.bg-neutral-900,
+:root:not(.dark) input.bg-neutral-950,
+:root:not(.dark) select.bg-neutral-900,
+:root:not(.dark) textarea.bg-neutral-900 {
+  background-color: hsl(var(--card)) !important;
+  color: hsl(var(--foreground)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+/* =====================================================
+   SIDEBAR ANIMATIONS & INTERACTIONS
+   ===================================================== */
+
+/* --- Ripple effect no clique --- */
+.sidebar-menu-item,
+.sidebar-flyout-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.sidebar-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: hsl(var(--primary) / 0.25);
+  transform: scale(0);
+  animation: sidebar-ripple-anim 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes sidebar-ripple-anim {
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* --- Flyout menu aparece suavemente --- */
+.sidebar-flyout {
+  animation: sidebar-flyout-in 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: left center;
+  will-change: transform, opacity;
+}
+
+@keyframes sidebar-flyout-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* --- Spinner pequeno para link em carregamento --- */
+.sidebar-spinner {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid hsl(var(--primary) / 0.25);
+  border-top-color: hsl(var(--primary));
+  border-radius: 50%;
+  animation: sidebar-spin 0.6s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes sidebar-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* --- Cursor de loading global quando um link de navegação é clicado --- */
+.nav-loading-cursor,
+.nav-loading-cursor * {
+  cursor: progress !important;
+}
+
+/* --- Click feedback global em botões e links de navegação --- */
+a:active,
+button:active {
+  transform: scale(0.97);
+  transition: transform 0.08s ease;
+}
+
+/* Garante que itens de menu não "piscam" ao renderizar */
+.sidebar-menu-item,
+.sidebar-flyout-item {
+  -webkit-tap-highlight-color: transparent;
+  backface-visibility: hidden;
+  will-change: background-color;
+}

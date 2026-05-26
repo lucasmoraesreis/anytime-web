@@ -1,0 +1,97 @@
+
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "email": { "type": "string" },
+        "firstName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "profileId": { "type": "string" },
+        "themeColor": { "type": "string" }
+      }
+    },
+    "Client": {
+      "title": "Client",
+      "description": "Espelhamento tb_pessoa_juridica e tb_pessoa",
+      "type": "object",
+      "properties": {
+        "co_seq_pessoa_juridica": { "type": "number" },
+        "co_seq_pessoa": { "type": "number" },
+        "type": { "type": "string", "enum": ["PJ", "PF"] },
+        "no_razao_social": { "type": "string" },
+        "no_pessoa": { "type": "string" },
+        "nu_cnpj": { "type": "string" },
+        "nu_cpf": { "type": "string" },
+        "ds_endereco": { "type": "string" },
+        "ds_bairro": { "type": "string" },
+        "nu_cep": { "type": "string" },
+        "nu_inscricao_estadual": { "type": "string" },
+        "st_fornecedor": { "type": "string" },
+        "ds_email": { "type": "string" }
+      }
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "Espelhamento tb_funcionario e tb_pessoa",
+      "type": "object",
+      "properties": {
+        "co_seq_funcionario": { "type": "number" },
+        "co_pessoa": { "type": "number" },
+        "no_pessoa": { "type": "string" },
+        "tp_funcionario": { "type": "string" },
+        "nu_salario_base": { "type": "number" },
+        "st_ativo": { "type": "string" },
+        "ds_area_atuacao": { "type": "string" },
+        "ds_habilidades": { "type": "string" },
+        "co_veiculo": { "type": "number" }
+      }
+    },
+    "ServiceOrder": {
+      "title": "ServiceOrder",
+      "description": "Espelhamento tb_ordem_servico",
+      "type": "object",
+      "properties": {
+        "co_seq_ordem_servico": { "type": "number" },
+        "nu_chamado": { "type": "string" },
+        "dt_inicio": { "type": "string" },
+        "hr_inicio": { "type": "string" },
+        "ds_problema": { "type": "string" },
+        "ds_sugestao": { "type": "string" },
+        "st_resolvido": { "type": "string" },
+        "co_cliente": { "type": "number" },
+        "co_tecnico_responsavel": { "type": "number" },
+        "dt_limite_atendimento": { "type": "string" },
+        "status": { "type": "string" }
+      }
+    },
+    "FuelLog": {
+      "title": "FuelLog",
+      "description": "Espelhamento tb_gasolina",
+      "type": "object",
+      "properties": {
+        "co_seq_gasolina": { "type": "number" },
+        "dt_gasolina": { "type": "string" },
+        "nu_valor": { "type": "number" }
+      }
+    }
+  },
+  "auth": {
+    "providers": ["anonymous"]
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/backend/entities/User" }, "description": "Perfis de usuários" },
+    "/clients/{clientId}": { "schema": { "$ref": "#/backend/entities/Client" }, "description": "Base dbmanatus.tb_pessoa_juridica" },
+    "/employees/{employeeId}": { "schema": { "$ref": "#/backend/entities/Employee" }, "description": "Base dbmanatus.tb_funcionario" },
+    "/serviceOrders/{orderId}": { "schema": { "$ref": "#/backend/entities/ServiceOrder" }, "description": "Base dbmanatus.tb_ordem_servico" },
+    "/serviceOrders/{orderId}/interventions/{intId}": { "schema": "object", "description": "Base dbmanatus.tb_intervencao" },
+    "/serviceOrders/{orderId}/agenda/{agendaId}": { "schema": "object", "description": "Base dbmanatus.tb_agenda" },
+    "/serviceOrders/{orderId}/comments/{commentId}": { "schema": "object", "description": "Base dbmanatus.tb_comentario" },
+    "/vehicles/{id}": { "schema": "object", "description": "Base dbmanatus.tb_veiculo" },
+    "/fuelLogs/{id}": { "schema": { "$ref": "#/backend/entities/FuelLog" }, "description": "Base dbmanatus.tb_gasolina" },
+    "/people/{id}": { "schema": "object", "description": "Base dbmanatus.tb_pessoa" },
+    "/audit_logs/{id}": { "schema": "object", "description": "Rastro de auditoria" }
+  }
+}

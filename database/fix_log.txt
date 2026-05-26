@@ -1,0 +1,295 @@
+LOG DE CORREÇÃO DE ENCODING (EXECUTADO)
+
+PROCESSANDO TABELA: tb_ordem_servico
+  [tb_ordem_servico 102559] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 103259] ds_problema: Protocolo: 1009915
+Nome do Solicitante: Adriana
+ -> Protocolo: 1009915
+Nome do Solicitante: Adriana
+
+  [tb_ordem_servico 103296] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 103377] ds_problema: Prezados bom dia,
+
+Segue abaixo a solicitação do -> Prezados bom dia,
+
+Segue abaixo a solicitação do
+  [tb_ordem_servico 103445] ds_problema: Protocolo: 1019234
+Nome do Solicitante: Jose
+Dat -> Protocolo: 1019234
+Nome do Solicitante: Jose
+Dat
+  [tb_ordem_servico 103504] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 103593] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 103602] ds_problema: Central de serviços Compartilhados via Suporte Any -> Central de serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 103615] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 103649] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 103652] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 103653] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 103661] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 103718] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 103719] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 103727] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 103800] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 103802] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 103804] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 103857] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 103858] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 103921] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 103925] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 103926] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 103956] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104001] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104025] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104026] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104036] ds_problema: Protocolo: 1056718
+Nome do Solicitante: Facilitie -> Protocolo: 1056718
+Nome do Solicitante: Facilitie
+  [tb_ordem_servico 104037] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104038] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104039] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104040] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104041] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104042] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104055] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104058] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104066] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104067] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104084] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104098] ds_problema: Portal de Compras Públicas via Suporte Anytime
+qu -> Portal de Compras Públicas via Suporte Anytime
+qu
+  [tb_ordem_servico 104100] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104101] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104102] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104103] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104174] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104177] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104178] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104289] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104306] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104307] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104308] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104350] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104364] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104366] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104369] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104370] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104384] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104386] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104396] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104398] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104449] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104452] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104460] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104461] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104470] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104490] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104510] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104525] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104558] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104562] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104578] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104590] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104702] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104703] ds_problema: Central de serviços Compartilhados via Suporte Any -> Central de serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104726] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104727] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104733] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104734] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104751] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104752] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104801] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104818] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104819] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104820] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104826] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104827] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104829] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104843] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104846] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104847] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104848] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104849] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104904] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104907] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104919] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104920] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104934] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104935] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104936] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104939] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104940] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104941] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104943] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104944] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104945] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104946] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104980] ds_problema: Central de serviços Compartilhados via Suporte Any -> Central de serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 104981] ds_problema: Central de serviços Compartilhados via Suporte Any -> Central de serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105004] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105005] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105006] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105007] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105044] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105045] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105046] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105055] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105095] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105096] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105115] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105126] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105137] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105139] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105140] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105197] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105202] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105203] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105204] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105205] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105214] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105221] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105244] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105256] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105279] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105280] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105281] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105282] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105302] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105337] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105338] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105339] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105340] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105343] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105344] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105355] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105361] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105368] ds_problema: atenciosamentee,
+
+Protocolo: 1141571
+Nome do So -> atenciosamenteee,
+
+Protocolo: 1141571
+Nome do S
+  [tb_ordem_servico 105394] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105395] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105399] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105402] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105415] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105422] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105423] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105425] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105426] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105427] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105428] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105433] ds_problema: Protocolo: 1147580
+Nome do Solicitante: Facilitie -> Protocolo: 1147580
+Nome do Solicitante: Facilitie
+  [tb_ordem_servico 105449] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105450] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105451] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105497] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105543] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105544] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105554] ds_problema: Central de serviços Compartilhados via Suporte Any -> Central de serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105566] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105598] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105604] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105605] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105606] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105624] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105664] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105665] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105666] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105669] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105670] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105671] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105689] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105690] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105699] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105700] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105707] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105722] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105735] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105736] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105749] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105752] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105756] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105803] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105804] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105808] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105841] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105852] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105853] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 105854] ds_problema: Central de Serviços Compartilhados via Suporte Any -> Central de Serviços Compartilhados via Suporte Any
+  [tb_ordem_servico 106176] ds_problema: Prezados, 
+
+Segue abaixo a solicitação do colabo -> Prezados, 
+
+Segue abaixo a solicitação do colabo
+  [tb_ordem_servico 106177] ds_problema: Prezados, 
+
+Segue abaixo a solicitação do colabo -> Prezados, 
+
+Segue abaixo a solicitação do colabo
+  [tb_ordem_servico 106178] ds_problema: Prezados, 
+
+Segue abaixo a solicitação do colabo -> Prezados, 
+
+Segue abaixo a solicitação do colabo
+  [tb_ordem_servico 106179] ds_problema: Prezados, 
+
+Segue abaixo a solicitação do colabo -> Prezados, 
+
+Segue abaixo a solicitação do colabo
+  [tb_ordem_servico 106180] ds_problema: Prezados, 
+
+Segue abaixo a solicitação do colabo -> Prezados, 
+
+Segue abaixo a solicitação do colabo
+  [tb_ordem_servico 106183] ds_problema: Segue abaixo a solicitação do colaborador Dp pedin -> Segue abaixo a solicitação do colaborador Dp pedin
+  [tb_ordem_servico 106184] ds_problema: Prezados, 
+
+Segue abaixo a solicitação do colabo -> Prezados, 
+
+Segue abaixo a solicitação do colabo
+  [tb_ordem_servico 106185] ds_problema: Prezados, 
+
+Segue abaixo a solicitação do colabo -> Prezados, 
+
+Segue abaixo a solicitação do colabo
+  [tb_ordem_servico 106711] ds_problema: Prezados, bom dia!
+
+Solicito a reativação dos ac -> Prezados, bom dia!
+
+Solicito a reativação dos ac
+  [tb_ordem_servico 107501] ds_problema: Boa tarde. Favor criar um e-mail com o nome pedido -> Boa tarde. Favor criar um e-mail com o nome pedido
+  [tb_ordem_servico 108484] ds_problema: Verificação de certificado digital, os advogados n -> Verificação de certificado digital, os advogados n
+  EXECUTANDO 207 ATUALIZAÇÕES EM tb_ordem_servico...
+
+PROCESSANDO TABELA: tb_intervencao
+  [tb_intervencao 137595] ds_observacao: Problema: Prezados bom dia,
+
+Segue abaixo a soli -> Problema: Prezados bom dia,
+
+Segue abaixo a soli
+  [tb_intervencao 137596] ds_observacao: Problema: Problema: Prezados bom dia,
+
+Segue aba -> Problema: Problema: Prezados bom dia,
+
+Segue aba
+  [tb_intervencao 137983] ds_observacao: Demanda: Central de Serviços Compartilhados via Su -> Demanda: Central de Serviços Compartilhados via Su
+  [tb_intervencao 137986] ds_observacao: Demanda: Central de Serviços Compartilhados via Su -> Demanda: Central de Serviços Compartilhados via Su
+  [tb_intervencao 137990] ds_observacao: Demanda: Central de Serviços Compartilhados via Su -> Demanda: Central de Serviços Compartilhados via Su
+  [tb_intervencao 138039] ds_observacao: Demanda: Central de Serviços Compartilhados via Su -> Demanda: Central de Serviços Compartilhados via Su
+  [tb_intervencao 138136] ds_observacao: Demanda: Protocolo: 1009915
+Nome do Solicitante:  -> Demanda: Protocolo: 1009915
+Nome do Solicitante: 
+  [tb_intervencao 142059] ds_observacao: Problema: Boa tarde. Favor criar um e-mail com o n -> Problema: Boa tarde. Favor criar um e-mail com o n
+  EXECUTANDO 8 ATUALIZAÇÕES EM tb_intervencao...
+
+PROCESSANDO TABELA: tb_pessoa
+  [tb_pessoa 303] no_pessoa: Oscar Esp?nola Guedes Neto -> Oscar Espánola Guedes Neto
+  EXECUTANDO 1 ATUALIZAÇÕES EM tb_pessoa...
+
+PROCESSANDO TABELA: tb_pessoa_juridica
+
