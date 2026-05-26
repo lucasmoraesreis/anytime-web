@@ -4,8 +4,8 @@ import prisma from "@/lib/prisma";
 import { getSession } from "@/lib/session";
 import { serializePrisma } from "@/lib/serialize";
 import crypto from "crypto";
-
 import { ensureAdmin } from "@/lib/auth-guards";
+import { sendWelcomeEmail } from "@/app/actions/password";
 
 async function requireAccess() {
   return await ensureAdmin();
@@ -50,6 +50,16 @@ export async function createUsuario(formData: FormData) {
 
       return user;
     });
+
+    // Send welcome email with credentials (non-blocking)
+    if (ds_email) {
+      sendWelcomeEmail({
+        email: ds_email,
+        login: ds_login,
+        nomeCompleto: no_pessoa,
+        tempPassword: ds_senha_raw,
+      }).catch(err => console.error('[createUsuario] Welcome email failed:', err));
+    }
 
     return serializePrisma({ success: true, data });
   } catch (e: any) {
