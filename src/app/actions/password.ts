@@ -14,7 +14,7 @@ import {
 const RESET_EXPIRY_MINUTES = 15;
 
 /** Validates password strength. Returns an error string or null if valid. */
-export function validatePasswordStrength(senha: string): string | null {
+function validatePasswordStrength(senha: string): string | null {
   if (senha.length < 8) return 'A senha deve ter no mínimo 8 caracteres.';
   if (!/[A-Z]/.test(senha)) return 'A senha deve conter ao menos uma letra maiúscula.';
   if (!/[0-9]/.test(senha)) return 'A senha deve conter ao menos um número.';
