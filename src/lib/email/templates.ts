@@ -201,12 +201,12 @@ export interface TicketUpdateTemplateParams {
 }
 
 const KIND_LABEL: Record<TicketUpdateTemplateParams['updateKind'], { title: string; accent: string }> = {
-  created:            { title: 'Chamado aberto',            accent: '#2563eb' }, // blue-600
-  assigned:           { title: 'Técnico designado',          accent: '#7c3aed' }, // violet-600
-  intervention_added: { title: 'Intervenção registrada',     accent: '#4f46e5' }, // indigo-600
-  comment_added:      { title: 'Nova mensagem no chamado',   accent: '#0891b2' }, // cyan-600
-  resolved:           { title: 'Chamado concluído',          accent: '#16a34a' }, // green-600
-  reopened:           { title: 'Chamado reaberto',           accent: '#ea580c' }, // orange-600
+  created:            { title: 'Chamado aberto',            accent: '#2563eb' },
+  assigned:           { title: 'Técnico designado',          accent: '#7c3aed' },
+  intervention_added: { title: 'Intervenção registrada',     accent: '#4f46e5' },
+  comment_added:      { title: 'Nova mensagem no chamado',   accent: '#0891b2' },
+  resolved:           { title: 'Chamado concluído',          accent: '#16a34a' },
+  reopened:           { title: 'Chamado reaberto',           accent: '#ea580c' },
 };
 
 export function renderTicketUpdateEmail(p: TicketUpdateTemplateParams) {
@@ -255,3 +255,147 @@ export function renderTicketUpdateEmail(p: TicketUpdateTemplateParams) {
       `Acesse: ${p.osUrl}`,
   };
 }
+
+/* ================================================================== */
+/*  Template 3 — Recuperação de senha (código de verificação)         */
+/* ================================================================== */
+
+export interface PasswordResetTemplateParams {
+  userName: string;
+  resetCode: string;
+  expiresInMinutes: number;
+}
+
+export function renderPasswordResetEmail(p: PasswordResetTemplateParams) {
+  const subject = `[Anytime] Código de recuperação de senha`;
+
+  const body = `
+    <p>Olá, <strong>${escapeHtml(p.userName)}</strong>.</p>
+    <p>Recebemos uma solicitação de recuperação de senha para sua conta no Anytime.</p>
+    <p>Utilize o código abaixo para redefinir sua senha. Ele é válido por <strong>${p.expiresInMinutes} minutos</strong>:</p>
+
+    <div style="margin: 28px 0; text-align: center;">
+      <div style="display: inline-block; background: #f0fdf4; border: 2px solid #16a34a; border-radius: 12px; padding: 20px 40px;">
+        <div style="font-size: 42px; font-weight: 800; letter-spacing: 12px; color: #15803d; font-family: 'Courier New', monospace;">
+          ${escapeHtml(p.resetCode)}
+        </div>
+      </div>
+    </div>
+
+    <p style="color: #6b7280; font-size: 13px;">Se você não solicitou a recuperação de senha, ignore este e-mail. Sua senha permanece inalterada.</p>
+    <p style="color: #6b7280; font-size: 13px;"><strong>Nunca compartilhe este código</strong> com ninguém, nem mesmo com a equipe Anytime.</p>
+  `;
+
+  return {
+    subject,
+    html: layout({
+      heading: 'Recuperação de Senha',
+      previewText: `Seu código de recuperação: ${p.resetCode} (válido por ${p.expiresInMinutes} min)`,
+      bodyHtml: body,
+      accent: '#16a34a',
+    }),
+    text:
+      `Olá, ${p.userName}.\n\n` +
+      `Código de recuperação de senha: ${p.resetCode}\n` +
+      `Válido por: ${p.expiresInMinutes} minutos.\n\n` +
+      `Se não solicitou, ignore este e-mail.`,
+  };
+}
+
+/* ================================================================== */
+/*  Template 4 — Notificação de troca de senha                        */
+/* ================================================================== */
+
+export interface PasswordChangedTemplateParams {
+  userName: string;
+  changedAt: Date;
+}
+
+export function renderPasswordChangedEmail(p: PasswordChangedTemplateParams) {
+  const subject = `[Anytime] Sua senha foi alterada`;
+
+  const body = `
+    <p>Olá, <strong>${escapeHtml(p.userName)}</strong>.</p>
+    <p>Sua senha de acesso ao Anytime foi alterada com sucesso em <strong>${escapeHtml(formatDate(p.changedAt))}</strong>.</p>
+
+    <div style="margin-top:18px; padding:18px 20px; border-left:4px solid #f59e0b; background:#fffbeb; border-radius:0 8px 8px 0;">
+      <p style="margin:0; color:#92400e; font-size:14px; font-weight:600;">
+        ⚠️ Não foi você?
+      </p>
+      <p style="margin:8px 0 0 0; color:#78350f; font-size:14px; line-height:1.5;">
+        Se você não realizou essa alteração, entre em contato imediatamente com o administrador do sistema.
+      </p>
+    </div>
+  `;
+
+  return {
+    subject,
+    html: layout({
+      heading: 'Senha Alterada',
+      previewText: `Sua senha foi alterada em ${formatDate(p.changedAt)}.`,
+      bodyHtml: body,
+      accent: '#f59e0b',
+    }),
+    text:
+      `Olá, ${p.userName}.\n\n` +
+      `Sua senha foi alterada em: ${formatDate(p.changedAt)}.\n\n` +
+      `Se não foi você, contate o administrador.`,
+  };
+}
+
+/* ================================================================== */
+/*  Template 5 — Boas-vindas para novo colaborador                    */
+/* ================================================================== */
+
+export interface WelcomeUserTemplateParams {
+  userName: string;
+  login: string;
+  tempPassword: string;
+  appUrl: string;
+}
+
+export function renderWelcomeUserEmail(p: WelcomeUserTemplateParams) {
+  const subject = `[Anytime] Bem-vindo(a)! Suas credenciais de acesso`;
+
+  const body = `
+    <p>Olá, <strong>${escapeHtml(p.userName)}</strong>! 👋</p>
+    <p>Sua conta no <strong>Anytime — Sistema de Gestão</strong> foi criada. Aqui estão suas credenciais de acesso:</p>
+
+    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%"
+           style="margin-top:20px; background:#f9fafb; border-radius:8px; overflow:hidden;">
+      <tr>
+        <td style="padding:14px 18px; border-bottom:1px solid #e5e7eb; width:40%; color:#6b7280; font-size:13px;">Identificador (Login)</td>
+        <td style="padding:14px 18px; border-bottom:1px solid #e5e7eb; color:#111827; font-size:15px; font-weight:700; font-family:'Courier New',monospace;">${escapeHtml(p.login)}</td>
+      </tr>
+      <tr>
+        <td style="padding:14px 18px; color:#6b7280; font-size:13px;">Senha Temporária</td>
+        <td style="padding:14px 18px; color:#111827; font-size:15px; font-weight:700; font-family:'Courier New',monospace;">${escapeHtml(p.tempPassword)}</td>
+      </tr>
+    </table>
+
+    <p style="margin-top:20px; color:#dc2626; font-weight:600; font-size:14px;">
+      ⚠️ Por segurança, altere sua senha imediatamente após o primeiro acesso.
+    </p>
+    <p style="color:#6b7280; font-size:13px;">Clique no botão abaixo para acessar o sistema.</p>
+  `;
+
+  return {
+    subject,
+    html: layout({
+      heading: 'Bem-vindo(a) ao Anytime!',
+      previewText: `Seu acesso foi criado. Login: ${p.login}`,
+      bodyHtml: body,
+      ctaLabel: 'Acessar o Sistema',
+      ctaUrl: p.appUrl,
+      accent: '#16a34a',
+    }),
+    text:
+      `Olá, ${p.userName}.\n\n` +
+      `Sua conta foi criada no Anytime.\n` +
+      `Login: ${p.login}\n` +
+      `Senha Temporária: ${p.tempPassword}\n\n` +
+      `Acesse: ${p.appUrl}\n\n` +
+      `Altere sua senha no primeiro acesso.`,
+  };
+}
+

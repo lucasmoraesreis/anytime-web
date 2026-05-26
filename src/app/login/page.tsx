@@ -10,6 +10,8 @@ import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import { AnytimeLogo } from '@/components/AnytimeLogo';
 import { useTheme } from 'next-themes';
+import Link from 'next/link';
+
 
 const loginSchema = z.object({
   ds_login: z.string().min(3, { message: "Identificador/Usuário deve ter pelo menos 3 caracteres" }),
@@ -159,6 +161,16 @@ export default function LoginPage() {
             )}
             {isSubmitting ? 'VALIDANDO CREDENCIAIS...' : 'AUTENTICAR NO SISTEMA'}
           </button>
+
+          <div className="text-center pt-2">
+            <Link
+              href="/login/esqueceu-a-senha"
+              className="text-[11px] font-semibold text-muted-foreground hover:text-emerald-500 transition-colors tracking-wide"
+            >
+              Esqueceu a senha?
+            </Link>
+          </div>
+
         </form>
       </div>
     </div>

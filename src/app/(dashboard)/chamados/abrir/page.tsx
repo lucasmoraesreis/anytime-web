@@ -23,6 +23,7 @@ export default function AbrirChamadoPage() {
   
   const [formData, setFormData] = useState({
     tp_cliente: "PJ",
+    tp_contrato: "MENSALISTA",
     co_cliente: "",
     co_cliente_pf: "",
     dt_inicio: new Date().toISOString().split('T')[0],
@@ -164,52 +165,57 @@ export default function AbrirChamadoPage() {
         )}
 
         <form onSubmit={handleSubmit} className="bg-neutral-900 border border-neutral-800 rounded-b-xl shadow-2xl overflow-hidden">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
+          <div className="grid grid-cols-1 gap-0">
             
-            {/* Left Column (Main Form) */}
-            <div className="lg:col-span-8 p-6 space-y-8 border-r border-neutral-800">
+            {/* Main Form — full width now that side panel was removed */}
+            <div className="p-6 space-y-8">
               
               {/* Tipo de Cliente Section */}
               <div className="space-y-4">
                 <div className="bg-neutral-800/50 px-4 py-2 border-l-4 border-emerald-500 rounded-r-md">
                   <h2 className="text-sm font-bold text-neutral-300 uppercase tracking-widest">Tipo de Cliente</h2>
                 </div>
+
+                {/* Tipo de cliente (PJ / PF) */}
                 <div className="flex items-center gap-8 pl-1">
                   <label className="flex items-center gap-3 cursor-pointer group">
-                    <input 
-                      type="radio" 
-                      name="tp_cliente" 
-                      value="PJ" 
-                      checked={formData.tp_cliente === "PJ"}
-                      onChange={handleInputChange}
-                      className="w-5 h-5 accent-emerald-500" 
-                    />
+                    <input type="radio" name="tp_cliente" value="PJ"
+                      checked={formData.tp_cliente === "PJ"} onChange={handleInputChange}
+                      className="w-5 h-5 accent-emerald-500" />
                     <span className="text-sm font-semibold text-neutral-300 group-hover:text-white transition-colors tracking-wide">Pessoa Jurídica</span>
                   </label>
                   <label className="flex items-center gap-3 cursor-pointer group">
-                    <input 
-                      type="radio" 
-                      name="tp_cliente" 
-                      value="PF" 
-                      checked={formData.tp_cliente === "PF"}
-                      onChange={handleInputChange} 
-                      className="w-5 h-5 accent-emerald-500" 
-                    />
+                    <input type="radio" name="tp_cliente" value="PF"
+                      checked={formData.tp_cliente === "PF"} onChange={handleInputChange}
+                      className="w-5 h-5 accent-emerald-500" />
                     <span className="text-sm font-semibold text-neutral-300 group-hover:text-white transition-colors tracking-wide">Pessoa Física</span>
                   </label>
                 </div>
 
-                <div className="pt-2 transition-all duration-300">
+                {/* Subtipo de contrato (only for PJ) */}
+                {formData.tp_cliente === "PJ" && (
+                  <div className="flex items-center gap-6 pl-6 animate-in fade-in slide-in-from-top-1 duration-200">
+                    <span className="text-[10px] font-black text-neutral-500 uppercase tracking-widest mr-2">Contrato:</span>
+                    {[{val:"MENSALISTA",label:"Mensalista"},{val:"AVULSO",label:"Avulso"}].map(opt => (
+                      <label key={opt.val} className="flex items-center gap-2 cursor-pointer group">
+                        <input type="radio" name="tp_contrato" value={opt.val}
+                          checked={formData.tp_contrato === opt.val} onChange={handleInputChange}
+                          className="w-4 h-4 accent-amber-500" />
+                        <span className={`text-xs font-bold transition-colors tracking-wide ${
+                          formData.tp_contrato === opt.val ? 'text-amber-400' : 'text-neutral-400 group-hover:text-white'
+                        }`}>{opt.label}</span>
+                      </label>
+                    ))}
+                  </div>
+                )}
+
+                <div className="pt-1 transition-all duration-300">
                   {formData.tp_cliente === "PJ" && (
                     <div className="animate-in fade-in slide-in-from-left-2 duration-300">
                       <label className="block text-[11px] font-black text-neutral-500 uppercase tracking-[0.2em] mb-2 px-1">Cliente (Pessoa Jurídica / Empresa)</label>
-                      <select 
-                        name="co_cliente" 
-                        value={formData.co_cliente}
-                        onChange={handleInputChange}
-                        className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-4 py-3 text-sm text-white focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/20 outline-none transition-all appearance-none cursor-pointer"
-                      >
-                        <option value="">[ SELECIONE O CLIENTE PESSOA JURÍDICA ]</option>
+                      <select name="co_cliente" value={formData.co_cliente} onChange={handleInputChange}
+                        className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-4 py-3 text-sm text-white focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/20 outline-none transition-all appearance-none cursor-pointer">
+                        <option value="">[ SELECIONE O CLIENTE ]</option>
                         {clientes.map((c: any) => (
                           <option key={c.co_seq_pessoa_juridica} value={c.co_seq_pessoa_juridica}>
                             {c.no_fantasia || c.no_razao_social}
@@ -218,16 +224,11 @@ export default function AbrirChamadoPage() {
                       </select>
                     </div>
                   )}
-
                   {formData.tp_cliente === "PF" && (
                     <div className="animate-in fade-in slide-in-from-right-2 duration-300">
                       <label className="block text-[11px] font-black text-neutral-500 uppercase tracking-[0.2em] mb-2 px-1">Cliente (Pessoa Física)</label>
-                      <select 
-                        name="co_cliente_pf" 
-                        value={formData.co_cliente_pf}
-                        onChange={handleInputChange}
-                        className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-4 py-3 text-sm text-white focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/20 outline-none transition-all appearance-none cursor-pointer"
-                      >
+                      <select name="co_cliente_pf" value={formData.co_cliente_pf} onChange={handleInputChange}
+                        className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-4 py-3 text-sm text-white focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/20 outline-none transition-all appearance-none cursor-pointer">
                         <option value="">[ SELECIONE O CLIENTE PESSOA FÍSICA ]</option>
                         {clientesPF?.map((p: any) => (
                           <option key={p.co_seq_pessoa} value={p.co_seq_pessoa}>
@@ -322,32 +323,41 @@ export default function AbrirChamadoPage() {
                 </div>
               </div>
 
-              {/* Data Limite e Técnico */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {/* Tipo de Serviço + Data Limite + Técnico */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div>
+                  <div className="bg-neutral-800/50 px-4 py-2 border-l-4 border-emerald-500 rounded-r-md mb-4">
+                    <h2 className="text-sm font-bold text-neutral-300 uppercase tracking-widest">Tipo de Serviço</h2>
+                  </div>
+                  <select
+                    name="co_tipo_servico"
+                    value={formData.co_tipo_servico}
+                    onChange={handleInputChange}
+                    className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-4 py-3 text-sm text-white focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/20 outline-none transition-all cursor-pointer"
+                  >
+                    <option value="">[ SELECIONE ]</option>
+                    {tipos.map((t: any) => (
+                      <option key={t.co_seq_tipo_servico} value={t.co_seq_tipo_servico}>
+                        {t.ds_tipo_servico}
+                      </option>
+                    ))}
+                  </select>
+                </div>
                 <div>
                   <div className="bg-neutral-800/50 px-4 py-2 border-l-4 border-emerald-500 rounded-r-md mb-4">
                     <h2 className="text-sm font-bold text-neutral-300 uppercase tracking-widest flex items-center gap-2">
                        Data Limite
                     </h2>
                   </div>
-                  <input 
-                    type="date" 
-                    name="dt_limite" 
-                    value={formData.dt_limite}
-                    onChange={handleInputChange}
-                    className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-4 py-3 text-sm text-white focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/20 outline-none transition-all" 
-                  />
+                  <input type="date" name="dt_limite" value={formData.dt_limite} onChange={handleInputChange}
+                    className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-4 py-3 text-sm text-white focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/20 outline-none transition-all" />
                 </div>
                 <div>
                   <div className="bg-neutral-800/50 px-4 py-2 border-l-4 border-emerald-500 rounded-r-md mb-4">
                     <h2 className="text-sm font-bold text-neutral-300 uppercase tracking-widest">Técnico Designado</h2>
                   </div>
-                  <select 
-                    name="co_tecnico" 
-                    value={formData.co_tecnico}
-                    onChange={handleInputChange}
-                    className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-4 py-3 text-sm text-white focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/20 outline-none transition-all cursor-pointer"
-                  >
+                  <select name="co_tecnico" value={formData.co_tecnico} onChange={handleInputChange}
+                    className="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-4 py-3 text-sm text-white focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/20 outline-none transition-all cursor-pointer">
                     <option value="">[ SELECIONE O TÉCNICO ]</option>
                     {tecnicos.map((t: any) => (
                       <option key={t.co_seq_funcionario} value={t.co_seq_funcionario}>
@@ -497,64 +507,6 @@ export default function AbrirChamadoPage() {
                       ))}
                     </select>
                   </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Side Panel (Service Types) */}
-            <div className="lg:col-span-4 bg-neutral-950/50 p-6 flex flex-col h-full">
-              <div className="bg-neutral-800 rounded-t-xl py-4 px-6 border-b-2 border-emerald-500 mb-6">
-                <h2 className="text-sm font-black text-white uppercase tracking-widest text-center flex items-center justify-center gap-3">
-                   Tipo de Ordem de Serviço
-                </h2>
-              </div>
-
-              <div className="flex-1 overflow-y-auto pr-2 custom-scrollbar space-y-2 max-h-[800px]">
-                {tipos.map((t: any) => (
-                  <label 
-                    key={t.co_seq_tipo_servico} 
-                    className={`flex items-center gap-3 p-3.5 rounded-lg border cursor-pointer transition-all group ${
-                      formData.co_tipo_servico === String(t.co_seq_tipo_servico)
-                        ? "bg-emerald-500/10 border-emerald-500 text-emerald-100 shadow-sm"
-                        : "bg-neutral-900/50 border-neutral-800 text-neutral-400 hover:border-neutral-700 hover:bg-neutral-900"
-                    }`}
-                  >
-                    <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all ${
-                      formData.co_tipo_servico === String(t.co_seq_tipo_servico)
-                        ? "border-emerald-500 bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)]"
-                        : "border-neutral-700 group-hover:border-neutral-500"
-                    }`}>
-                      {formData.co_tipo_servico === String(t.co_seq_tipo_servico) && (
-                        <div className="w-1.5 h-1.5 rounded-full bg-white shadow-inner" />
-                      )}
-                    </div>
-                    <input 
-                      type="radio" 
-                      name="co_tipo_servico" 
-                      value={t.co_seq_tipo_servico}
-                      checked={formData.co_tipo_servico === String(t.co_seq_tipo_servico)}
-                      onChange={handleInputChange}
-                      className="hidden" 
-                    />
-                    <span className="text-xs font-bold leading-tight">{t.ds_tipo_servico}</span>
-                  </label>
-                ))}
-                
-                {tipos.length === 0 && (
-                  <div className="flex flex-col items-center justify-center py-20 text-neutral-600 gap-4">
-                    <Info className="w-10 h-10 opacity-20" />
-                    <p className="text-xs font-bold uppercase tracking-widest">Carregando tipos...</p>
-                  </div>
-                )}
-              </div>
-
-              {/* Mandatory fields info */}
-              <div className="mt-8 p-4 bg-amber-500/5 border border-amber-500/20 rounded-xl">
-                <div className="flex items-start gap-3">
-                  <AlertCircle className="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0" />
-                  <p className="text-[10px] font-bold text-amber-500/80 leading-relaxed uppercase tracking-wider">
-                    Nota: Todos os campos destacados em verde são obrigatórios para a abertura oficial da ordem de serviço.
-                  </p>
                 </div>
               </div>
             </div>
