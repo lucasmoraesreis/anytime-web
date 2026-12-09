@@ -48,3 +48,10 @@ firestore-debug.log
 .claude/
 .opencode/
 scratch/
+# bancos de dados locais e uploads de usuarios (nunca versionar)
+*.db
+*.sqlite
+*.sqlite3
+database/
+public/uploads/*
+!public/uploads/.gitkeep
